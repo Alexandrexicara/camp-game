@@ -1,0 +1,21 @@
+appId: com.alexandrexicara.animalcamp
+productName: Animal Camp
+directories:
+  output: release
+files:
+  - electron/main.cjs
+  - dist-khelogy/**/*
+extraMetadata:
+  main: electron/main.cjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Animal-Camp-Setup-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
