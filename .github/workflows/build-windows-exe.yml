@@ -1,5 +1,4 @@
 name: Build Animal Camp Windows EXE
-
 on:
   push:
     branches: [main]
@@ -16,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -46,10 +45,20 @@ jobs:
       - name: Package Windows installer
         run: pnpm exec electron-builder --config electron-builder.yml --win nsis --x64
 
-      - name: Upload Windows EXE
+      - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: Animal-Camp-Windows-Installer
           path: release/*.exe
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish installer as latest GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: Animal Camp para Windows
+          body: Instalador oficial do Animal Camp para Windows 10/11 64 bits.
+          files: release/*.exe
+          fail_on_unmatched_files: true
+          make_latest: true
