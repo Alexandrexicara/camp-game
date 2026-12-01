@@ -1,0 +1,55 @@
+name: Build Animal Camp Windows EXE
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'khelogy/**'
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'vite.khelogy.config.ts'
+      - 'electron/**'
+      - 'electron-builder.yml'
+      - '.github/workflows/build-windows-exe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build game for desktop
+        run: pnpm run build:khelogy
+
+      - name: Package Windows installer
+        run: pnpm exec electron-builder --config electron-builder.yml --win nsis --x64
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Animal-Camp-Windows-Installer
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 30
