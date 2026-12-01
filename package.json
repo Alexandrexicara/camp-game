@@ -21,7 +21,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "build:khelogy": "vite build --config vite.khelogy.config.ts"
+    "build:khelogy": "vite build --config vite.khelogy.config.ts",
+    "build:windows": "pnpm run build:khelogy && electron-builder --win nsis --x64"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.1",
@@ -51,6 +52,8 @@
     "typescript": "~5.9.3",
     "wrangler": "^4.86.0",
     "vite": "^6.4.1",
-    "@vitejs/plugin-react": "^4.7.0"
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "latest",
+    "electron-builder": "latest"
   }
 }
